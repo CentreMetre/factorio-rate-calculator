@@ -38,7 +38,7 @@ export function Machine() {
     const id = useId();
 
     return(
-        <div>
+        <div style={{border: "2px solid grey", marginBottom: 5}}>
 
             <div>
                 <label htmlFor={`${id}-crafting-speed`}>Crafting Speed</label>
