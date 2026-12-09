@@ -5,7 +5,7 @@ import { clean } from "./util/numbers/formatting";
 
 export function Machine() {
 
-    const [name, setName] = useState<string>("Item Name");
+    const [itemName, setItemName] = useState<string>("Item Name");
 
     const [craftingSpeed, setCraftingSpeed] = useState<number>(1.25);
     const [producivityPercentage, setProductivityPercentage] = useState<number>(0);
@@ -32,7 +32,7 @@ export function Machine() {
     }
 
     function handleNameChange(e: React.ChangeEvent<HTMLInputElement>) {
-        setName(e.target.value);
+        setItemName(e.target.value);
     }
 
     const id = useId();
@@ -57,11 +57,11 @@ export function Machine() {
                 <input id={`${id}-item-output-per-craft`} type="number" onChange={handleItemCraftOutputAmountChange} value={itemCraftOutputAmount}></input>
             </div>
             <div>
-                <label htmlFor={`${id}-item-output-per-craft`}>Item Name</label>
-                <input id={`${id}-item-output-per-craft`} onChange={handleNameChange} value={name}></input>
+                <label htmlFor={`${id}-item-name`}>Item Name</label>
+                <input id={`${id}-item-name`} onChange={handleNameChange} value={itemName}></input>
             </div>
             <div>
-                <h2>{name} Output Rate:</h2>
+                <h2>{itemName} Output Rate:</h2>
                 <p>{clean(outputRate)}</p>
             </div>
         </div>
