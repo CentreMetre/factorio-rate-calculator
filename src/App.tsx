@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import './App.css'
 import { Machine, type machineProps } from './Machine'
 
