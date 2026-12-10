@@ -21,7 +21,7 @@ function App() {
 
             <div>
                 {machines.map((m, i) => (
-                    <Machine 
+                    <Machine key={i}
                         itemName={m.itemName}
                         producivityPercentage={m.producivityPercentage}
                         itemCraftTime={m.itemCraftTime}
