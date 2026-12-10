@@ -2,17 +2,25 @@ import { useState } from 'react';
 import './App.css'
 import { Machine, type machineProps } from './Machine'
 
+const defaultMachine: machineProps = {
+    craftingSpeed: 1.25,
+    producivityPercentage: 0,
+    itemCraftTime: 6,
+    itemCraftOutputAmount: 1,
+    itemName: "Item Name"
+        
+}
+
 function App() {
 
-    const [machines, setMachines] = useState<machineProps[]>([]);
+    const [machines, setMachines] = useState<machineProps[]>([defaultMachine]);
 
     function addMachine() {
-        setMachines(m => [...m, {craftingSpeed: 1.25,
-        producivityPercentage: 0,
-        itemCraftTime: 6,
-        itemCraftOutputAmount: 1,
-        itemName: "Item Name"
-        }])
+        setMachines(m => [...m, defaultMachine])
+    }
+
+    if (machines.length === 0) {
+        addMachine()
     }
 
     return (
