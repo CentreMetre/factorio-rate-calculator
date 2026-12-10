@@ -2,16 +2,23 @@ import { useId, useState } from "react"
 import { calculateOutputRate } from "./calculators/rateCalculator";
 import { clean } from "./util/numbers/formatting";
 
+export type machineProps = {
+    craftingSpeed: number,
+    producivityPercentage: number,
+    itemCraftTime: number,
+    itemCraftOutputAmount: number,
+    itemName: string
+}
 
-export function Machine() {
+export function Machine(props: machineProps) {
 
-    const [itemName, setItemName] = useState<string>("Item Name");
+    const [itemName, setItemName] = useState<string>(props.itemName);
 
-    const [craftingSpeed, setCraftingSpeed] = useState<number>(1.25);
-    const [producivityPercentage, setProductivityPercentage] = useState<number>(0);
+    const [craftingSpeed, setCraftingSpeed] = useState<number>(props.craftingSpeed);
+    const [producivityPercentage, setProductivityPercentage] = useState<number>(props.producivityPercentage);
 
-    const [itemCraftTime, setItemCraftTime] = useState<number>(6);
-    const [itemCraftOutputAmount, setItemCraftOutputAmount] = useState<number>(1);
+    const [itemCraftTime, setItemCraftTime] = useState<number>(props.itemCraftTime);
+    const [itemCraftOutputAmount, setItemCraftOutputAmount] = useState<number>(props.itemCraftOutputAmount);
 
     const outputRate = calculateOutputRate(itemCraftTime, itemCraftOutputAmount, craftingSpeed, producivityPercentage)
 
