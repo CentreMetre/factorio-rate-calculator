@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import './App.css'
 import { Machine, type machineProps } from './Machine'
 
@@ -19,6 +19,10 @@ function App() {
         setMachines(m => [...m, defaultMachine])
     }
 
+    function deleteMachine(index: number) {
+        setMachines(machines.filter((_, i) => i !== index))
+    }
+
     if (machines.length === 0) {
         addMachine()
     }
@@ -27,19 +31,22 @@ function App() {
         <>
             <h1 className="text-3xl font-bold">Factorio Rate Calc</h1>
 
-            <div>
+            <div className="ml-4 mr-4 mb-5">
                 {machines.map((m, i) => (
-                    <Machine key={i}
-                        itemName={m.itemName}
-                        producivityPercentage={m.producivityPercentage}
-                        itemCraftTime={m.itemCraftTime}
-                        itemCraftOutputAmount={m.itemCraftOutputAmount}
-                        craftingSpeed={m.craftingSpeed}
-                    ></Machine>
+                    <div className="flex flex-col gap-0.5 mb-5">
+                        <Machine key={crypto.randomUUID()}
+                            itemName={m.itemName}
+                            producivityPercentage={m.producivityPercentage}
+                            itemCraftTime={m.itemCraftTime}
+                            itemCraftOutputAmount={m.itemCraftOutputAmount}
+                            craftingSpeed={m.craftingSpeed}
+                        ></Machine>
+                        <button className="bg-red-500 rounded self-start p-1" onClick={() => deleteMachine(i)}>Delete Machine</button>
+                    </div>
                 ))}
             </div>
 
-            <button onClick={addMachine}>Add machine</button>
+            <button onClick={addMachine} className="bg-green-500 rounded">Add machine</button>
         </>
     )
 }
